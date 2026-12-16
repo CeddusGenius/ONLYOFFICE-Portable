@@ -11,7 +11,7 @@ Outil Windows et tutoriel pour rendre la suite bureautique 100 % autonome.
 ## Préparation
 
 ### 1. Télécharger les fichiers
-Récupérez l'archive portable officielle (`DesktopEditors_x64.zip`) sur le site [ONLYOFFICE](https://onlyoffice.com) et extrayez tout son contenu dans un sous-dossier `App\`.
+Récupérez l'archive portable officielle (`DesktopEditors_x64.zip`) sur le site [ONLYOFFICE](https://github.com/ONLYOFFICE/DesktopEditors) et extrayez tout son contenu dans un sous-dossier `App\`.
 
 ### 2. Organisation du répertoire
 Placez ces éléments à la racine de votre dossier (ex. `ONLYOFFICE_Portable\`) :
