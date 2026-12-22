@@ -1,25 +1,28 @@
 # ONLYOFFICE-Portable
 
-Outil Windows et tutoriel pour rendre la suite bureautique 100 % autonome.
+Lanceur natif en C# permettant d'exécuter ONLYOFFICE Desktop Editors en mode 100 % autonome sous Windows.
 
 ## Fonctionnalités
-* **Lancement silencieux :** Binaire compilé avec `csc.exe` (`/target:winexe`), sans aucune fenêtre console.
-* **Isolation des données :** Redirige les variables d'environnement (`LOCALAPPDATA`, `APPDATA`, `USERPROFILE`, `TEMP`) vers un répertoire local `Data\`.
-* **Nettoyage du registre :** Sauvegarde la configuration dans `Data\settings.reg` puis efface la clé `HKCU\Software\ONLYOFFICE` à la fermeture.
-* **Ouverture directe :** Prend en charge le glisser-déposer de documents sur `ONLYOFFICE_Portable.exe`.
 
-## Préparation
+- **Démarrage invisible :** Binaire compilé sans fenêtre d'invite de commandes (`/target:winexe`).
+- **Stockage isolé :** Redirige tous les dossiers système (`LOCALAPPDATA`, `APPDATA`, `USERPROFILE`, `TEMP`) vers un sous-répertoire local `Data\`.
+- **Registre propre :** Sauvegarde vos préférences dans `Data\settings.reg` à chaque fermeture et efface les traces laissées dans la base de registre Windows.
+- **Glisser-déposer :** Permet d'ouvrir vos fichiers bureautiques directement sur l'icône de `ONLYOFFICE_Portable.exe`.
+
+## Guide d'installation
 
 ### 1. Télécharger les fichiers
 Récupérez l'archive portable officielle (`DesktopEditors_x64.zip`) sur le site [ONLYOFFICE](https://github.com/ONLYOFFICE/DesktopEditors) et extrayez tout son contenu dans un sous-dossier `App\`.
 
 ### 2. Organisation du répertoire
 Placez ces éléments à la racine de votre dossier (ex. `ONLYOFFICE_Portable\`) :
-* `App\` : Contient les binaires extraits (dont `DesktopEditors.exe`).
-* `launcher.cs` : Source du lanceur.
-* `build.bat` : Script d'automatisation de la compilation.
 
-### 3. Compiler le lanceur
-Exécutez **`build.bat`** par un double-clic pour produire **`ONLYOFFICE_Portable.exe`** avec son icône extraite automatiquement.
+- `App\` : Le dossier contenant l'application extraite (avec `DesktopEditors.exe`).
+- `launcher.cs` : Le code principal du programme portable.
+- `extract.cs` : L'utilitaire d'extraction de l'icône haute définition.
+- `build.bat` : Le script d'assemblage automatique.
 
-Supprimez ensuite `launcher.cs` et `build.bat` une fois la compilation terminée.
+### 3. Générer l'exécutable
+Double-cliquez sur **build.bat** pour extraire l'icône originale et compiler **ONLYOFFICE_Portable.exe**.
+
+Une fois l'opération réussie, supprimez les fichiers `launcher.cs`, `extract.cs` et `build.bat` pour ne conserver que votre lanceur et le dossier `App\`.
